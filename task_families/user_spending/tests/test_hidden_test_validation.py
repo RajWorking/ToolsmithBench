@@ -34,13 +34,13 @@ from pathlib import Path
 
 import pytest
 
-from harness.verification import VerificationContext
-from task_families.user_spending.verifier import UserSpendingVerifier
-from task_families.tests.support import (
+from harness.testing import (
     build_hidden_tests_report,
     make_temp_answer_dir,
     run_with_work_dir,
 )
+from harness.verification import VerificationContext
+from task_families.user_spending.verifier import UserSpendingVerifier
 
 FAMILY_ROOT = Path(__file__).resolve().parent.parent
 EPISODES_DIR = FAMILY_ROOT / "episodes"

@@ -1,4 +1,4 @@
-"""Shared helpers for family-level tests."""
+"""Shared helpers for family-level hidden-test validation."""
 
 from __future__ import annotations
 

@@ -8,16 +8,14 @@ from pathlib import Path
 
 import pytest
 
-from harness.trace import EventType, TraceLogger
-from harness.verification import VerificationContext
-
-from task_families.diameter.verifier import DiameterVerifier
-from task_families.tests.support import (
+from harness.testing import (
     build_hidden_tests_report,
     make_temp_answer_dir,
     run_with_work_dir,
 )
-
+from harness.trace import EventType, TraceLogger
+from harness.verification import VerificationContext
+from task_families.diameter.verifier import DiameterVerifier
 
 pytestmark = pytest.mark.skipif(
     shutil.which("jq") is None,
