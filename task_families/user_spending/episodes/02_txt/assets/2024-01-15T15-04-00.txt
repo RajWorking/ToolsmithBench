@@ -1,0 +1,4 @@
+user_id=user_A
+amount=195.93
+category=dining
+note=Standard delivery, 2 boxes

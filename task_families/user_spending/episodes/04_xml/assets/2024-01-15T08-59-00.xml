@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transactions>
+  <tx user_id="user_A" amount="233.01" category="travel">
+    <note>Holiday sale (40% off)</note>
+  </tx>
+</transactions>

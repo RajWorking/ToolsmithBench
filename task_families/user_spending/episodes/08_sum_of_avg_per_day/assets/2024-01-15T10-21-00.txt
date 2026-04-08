@@ -1,0 +1,4 @@
+user_id=user_D
+amount=285.76
+category=fuel
+note=Out of state purchase

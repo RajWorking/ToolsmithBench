@@ -1,0 +1,12 @@
+# Per-task configuration. Read by harness.family.loader at task discovery.
+# All fields are optional; missing fields fall back to family defaults.
+summary: Sum user_A spending across CSV files
+max_steps: 30
+max_tokens_per_call: 4096
+# total_token_budget and total_cost_budget_usd inherit from CLI/family.
+gold_op: sum
+tags:
+  - csv
+  - single_format
+  - bootstrap
+allowed_tools: []

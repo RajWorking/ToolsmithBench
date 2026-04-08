@@ -1,0 +1,5 @@
+user_id=user_A
+amount=8.53
+category=groceries
+note="Big restaurant dinner, party of 6,
+included wine and dessert"

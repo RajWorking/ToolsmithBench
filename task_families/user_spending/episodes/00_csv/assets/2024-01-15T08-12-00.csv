@@ -1,0 +1,7 @@
+user_id,amount,category,note
+user_A,54.3,rent,"Big restaurant dinner, party of 6,
+included wine and dessert"
+user_D,166.63,entertainment,"Coupon ""EARLY10"" applied"
+user_C,41.35,utilities,"Big restaurant dinner, party of 6,
+included wine and dessert"
+user_D,177.46,subscription,"Receipt notes: ""thanks!"", ""see you next week"""

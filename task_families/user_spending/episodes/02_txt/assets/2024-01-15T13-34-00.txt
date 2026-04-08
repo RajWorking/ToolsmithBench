@@ -1,0 +1,4 @@
+user_id=user_C
+amount=167.93
+category=fuel
+note=Tip included; split with friend

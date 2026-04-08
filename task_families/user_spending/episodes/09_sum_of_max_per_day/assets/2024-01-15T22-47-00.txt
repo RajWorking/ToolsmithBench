@@ -1,0 +1,4 @@
+user_id=user_A
+amount=296.01
+category=groceries
+note=Coupon "EARLY10" applied

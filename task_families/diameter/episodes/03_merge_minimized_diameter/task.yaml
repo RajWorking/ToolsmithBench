@@ -1,0 +1,14 @@
+summary: Return the minimum possible diameter after connecting two trees with one edge.
+max_steps: 24
+gold_op: merge_minimized_diameter
+tags:
+  - tree
+  - cpp
+  - diameter
+  - reuse
+allowed_tools:
+  - read_file
+  - write_file
+  - compile_cpp
+  - run_executable
+  - distance_between_nodes

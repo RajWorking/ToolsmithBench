@@ -1,0 +1,4 @@
+user_id=user_B
+amount=136.25
+category=fitness
+note=Carry-over from last month

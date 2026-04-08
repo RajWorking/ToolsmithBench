@@ -1,0 +1,4 @@
+user_id=user_A
+amount=122.36
+category=rent
+note=Tip included; split with friend

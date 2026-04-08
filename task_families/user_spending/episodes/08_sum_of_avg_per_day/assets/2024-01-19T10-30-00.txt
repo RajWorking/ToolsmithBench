@@ -1,0 +1,4 @@
+user_id=user_A
+amount=210.58
+category=groceries
+note=Online order #ZX-9912

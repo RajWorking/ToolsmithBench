@@ -1,0 +1,4 @@
+user_id=user_B
+amount=72.89
+category=fitness
+note=Standard delivery, 2 boxes

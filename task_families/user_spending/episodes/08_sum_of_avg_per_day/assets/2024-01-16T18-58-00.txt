@@ -1,0 +1,4 @@
+user_id=user_A
+amount=189.95
+category=entertainment
+note=Weekly run, paid in cash

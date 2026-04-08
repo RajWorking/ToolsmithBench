@@ -1,0 +1,4 @@
+user_id=user_D
+amount=273.42
+category=subscription
+note=Refund pending, contact support

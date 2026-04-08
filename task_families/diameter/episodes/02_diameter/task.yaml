@@ -1,0 +1,13 @@
+summary: Return the diameter endpoints and diameter length.
+max_steps: 20
+gold_op: diameter
+tags:
+  - tree
+  - cpp
+  - diameter
+allowed_tools:
+  - read_file
+  - write_file
+  - compile_cpp
+  - run_executable
+  - distance_between_nodes

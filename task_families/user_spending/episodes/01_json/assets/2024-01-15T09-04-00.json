@@ -1,0 +1,8 @@
+[
+  {
+    "user_id": "user_A",
+    "amount": 44.5,
+    "category": "rent",
+    "note": "Reimbursement memo: \"see attached\""
+  }
+]

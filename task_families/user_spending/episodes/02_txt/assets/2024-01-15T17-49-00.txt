@@ -1,0 +1,4 @@
+user_id=user_C
+amount=338.25
+category=groceries
+note=Refund pending, contact support

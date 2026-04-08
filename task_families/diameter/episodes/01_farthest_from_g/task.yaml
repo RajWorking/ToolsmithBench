@@ -1,0 +1,13 @@
+summary: Return the farthest node from G and its distance.
+max_steps: 18
+gold_op: farthest_from_g
+tags:
+  - tree
+  - cpp
+  - bfs
+allowed_tools:
+  - read_file
+  - write_file
+  - compile_cpp
+  - run_executable
+  - distance_between_nodes

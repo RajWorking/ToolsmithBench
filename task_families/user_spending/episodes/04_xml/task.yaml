@@ -1,0 +1,11 @@
+# Per-task configuration. Read by harness.family.loader at task discovery.
+# All fields are optional; missing fields fall back to family defaults.
+summary: Sum user_A spending across XML files
+max_steps: 25
+max_tokens_per_call: 4096
+# total_token_budget and total_cost_budget_usd inherit from CLI/family.
+gold_op: sum
+tags:
+  - xml
+  - single_format
+allowed_tools: []

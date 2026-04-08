@@ -1,0 +1,4 @@
+user_id=user_B
+amount=288.99
+category=entertainment
+note=Holiday sale (40% off)

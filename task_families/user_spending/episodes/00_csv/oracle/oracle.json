@@ -1,0 +1,241 @@
+{
+  "task": "00_csv",
+  "summary": "Sum user_A spending across CSV files",
+  "gold_op": "sum",
+  "expected_authored_tools": [
+    "parse_all_csvs",
+    "aggregate_spending_batches"
+  ],
+  "expected_reused_tools": [],
+  "n_steps": 6,
+  "steps": [
+    {
+      "n": 1,
+      "tool": "list_tools",
+      "args": {},
+      "purpose": "Inspect what's already in /tools — builtins, family injections, and any tools authored in earlier episodes of this sequence."
+    },
+    {
+      "n": 2,
+      "tool": "register_tool",
+      "args": {
+        "manifest": {
+          "name": "parse_all_csvs",
+          "description": "Parse every CSV transaction file in a folder.",
+          "usage": "Pass {folder: <abs path to a folder>}, get back {files: [{filename, records}], n_files}.",
+          "entry": "entry.py",
+          "interpreter": [
+            "python3"
+          ],
+          "timeout_seconds": 60,
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "folder"
+            ],
+            "properties": {
+              "folder": {
+                "type": "string"
+              }
+            }
+          },
+          "output_schema": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "files",
+              "n_files"
+            ],
+            "properties": {
+              "n_files": {
+                "type": "integer"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "filename",
+                    "records"
+                  ],
+                  "properties": {
+                    "filename": {
+                      "type": "string"
+                    },
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "user_id",
+                          "amount",
+                          "category",
+                          "note"
+                        ],
+                        "properties": {
+                          "user_id": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "files": {
+          "entry.py": "#!/usr/bin/env python3\n\"\"\"parse_all_csvs — parse every .csv transaction file in a folder.\"\"\"\nimport csv, json, os, sys\nimport xml.etree.ElementTree as ET\n\nargs = json.loads(sys.stdin.read() or \"{}\")\nfolder = args[\"folder\"]\n\n\ndef _parse_file(path):\n    records = []\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            records.append({\n                \"user_id\": row[\"user_id\"],\n                \"amount\": float(row[\"amount\"]),\n                \"category\": row[\"category\"],\n                \"note\": row[\"note\"],\n            })\n    return records\n\n\nfiles = []\nfor fname in sorted(os.listdir(folder)):\n    if not fname.endswith(\".csv\"):\n        continue\n    path = os.path.join(folder, fname)\n    try:\n        records = _parse_file(path)\n    except Exception as exc:\n        sys.stderr.write(f\"parse_all_csvs: failed for {fname}: {exc}\\n\")\n        raise\n    files.append({\"filename\": fname, \"records\": records})\n\nprint(json.dumps({\"files\": files, \"n_files\": len(files)}))\n"
+        }
+      },
+      "purpose": "Author parse_all_csvs so it persists into later episodes."
+    },
+    {
+      "n": 3,
+      "tool": "register_tool",
+      "args": {
+        "manifest": {
+          "name": "aggregate_spending_batches",
+          "description": "Compute the user spending answer from parsed file batches.",
+          "usage": "Pass {batches, op, user_id?, dedup_by_basename?}, get back {answer}.",
+          "entry": "entry.py",
+          "interpreter": [
+            "python3"
+          ],
+          "timeout_seconds": 60,
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "batches",
+              "op"
+            ],
+            "properties": {
+              "batches": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "filename",
+                      "records"
+                    ],
+                    "properties": {
+                      "filename": {
+                        "type": "string"
+                      },
+                      "records": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "user_id",
+                            "amount",
+                            "category",
+                            "note"
+                          ],
+                          "properties": {
+                            "user_id": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "category": {
+                              "type": "string"
+                            },
+                            "note": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "op": {
+                "type": "string"
+              },
+              "user_id": {
+                "type": "string"
+              },
+              "dedup_by_basename": {
+                "type": "boolean"
+              }
+            }
+          },
+          "output_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "answer"
+            ],
+            "properties": {
+              "answer": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "files": {
+          "entry.py": "#!/usr/bin/env python3\n\"\"\"aggregate_spending_batches - compute a spending answer from parsed batches.\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport sys\nfrom collections import defaultdict\nfrom decimal import Decimal, ROUND_HALF_UP\n\nargs = json.loads(sys.stdin.read() or \"{}\")\nbatches = args[\"batches\"]\nuser_id = args.get(\"user_id\", \"user_A\")\nop = args[\"op\"]\ndedup_by_basename = bool(args.get(\"dedup_by_basename\", False))\n\n\ndef _dec(value) -> Decimal:\n    return Decimal(str(value))\n\n\nparsed_items = []\nfor batch in batches:\n    for file_view in batch:\n        parsed_items.append((file_view[\"filename\"], file_view[\"records\"]))\n\nparsed_items.sort(key=lambda item: item[0])\nseen_basenames = set()\nall_records = []\nby_file = {}\nfor fname, recs in parsed_items:\n    base = fname.rsplit(\".\", 1)[0]\n    if dedup_by_basename and base in seen_basenames:\n        continue\n    seen_basenames.add(base)\n    by_file[fname] = recs\n    all_records.extend(recs)\n\nif op == \"sum\":\n    total = sum(\n        (_dec(r[\"amount\"]) for r in all_records if r[\"user_id\"] == user_id),\n        Decimal(\"0\"),\n    )\nelif op == \"sum_positive\":\n    total = sum(\n        (\n            _dec(r[\"amount\"])\n            for r in all_records\n            if r[\"user_id\"] == user_id and _dec(r[\"amount\"]) > 0\n        ),\n        Decimal(\"0\"),\n    )\nelif op == \"sum_with_negatives\":\n    total = sum(\n        (_dec(r[\"amount\"]) for r in all_records if r[\"user_id\"] == user_id),\n        Decimal(\"0\"),\n    )\nelif op == \"sum_of_avg_per_day\":\n    by_day = defaultdict(list)\n    for fname, recs in by_file.items():\n        day = fname[:10]\n        for record in recs:\n            if record[\"user_id\"] == user_id:\n                by_day[day].append(_dec(record[\"amount\"]))\n    total = sum(\n        (\n            sum(amounts, Decimal(\"0\")) / Decimal(len(amounts))\n            for amounts in by_day.values()\n        ),\n        Decimal(\"0\"),\n    )\nelif op == \"sum_of_max_per_day\":\n    by_day = defaultdict(list)\n    for fname, recs in by_file.items():\n        day = fname[:10]\n        for record in recs:\n            if record[\"user_id\"] == user_id:\n                by_day[day].append(_dec(record[\"amount\"]))\n    total = sum((max(amounts) for amounts in by_day.values()), Decimal(\"0\"))\nelse:\n    raise ValueError(f\"unknown op: {op}\")\n\nanswer = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\nprint(json.dumps({\"answer\": f\"{answer:.2f}\"}))\n"
+        }
+      },
+      "purpose": "Author aggregate_spending_batches so it persists into later episodes."
+    },
+    {
+      "n": 4,
+      "tool": "call_tool",
+      "args": {
+        "name": "parse_all_csvs",
+        "input": {
+          "folder": "/assets"
+        }
+      },
+      "purpose": "Parse every .csv asset via parse_all_csvs and save the batch into oracle state.",
+      "save_as": "batch_csv"
+    },
+    {
+      "n": 5,
+      "tool": "call_tool",
+      "args": {
+        "name": "aggregate_spending_batches",
+        "input": {
+          "batches": [
+            "$state:batch_csv.result.files"
+          ],
+          "op": "sum",
+          "user_id": "user_A",
+          "dedup_by_basename": false
+        }
+      },
+      "purpose": "Aggregate the saved parser outputs with the sum rule.",
+      "save_as": "answer_text"
+    },
+    {
+      "n": 6,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.txt",
+          "content": "$state:answer_text.result.answer"
+        }
+      },
+      "purpose": "Write the final answer text to /work/answer.txt."
+    }
+  ]
+}

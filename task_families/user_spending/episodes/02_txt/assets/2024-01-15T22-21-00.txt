@@ -1,0 +1,4 @@
+user_id=user_B
+amount=247.83
+category=utilities
+note=Note from cashier: "remember to ask for the loyalty discount"

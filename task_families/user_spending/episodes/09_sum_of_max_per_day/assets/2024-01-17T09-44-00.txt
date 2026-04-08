@@ -1,0 +1,4 @@
+user_id=user_D
+amount=186.12
+category=dining
+note=Tip included; split with friend

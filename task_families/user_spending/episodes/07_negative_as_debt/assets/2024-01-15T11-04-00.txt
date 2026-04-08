@@ -1,0 +1,4 @@
+user_id=user_D
+amount=-49.5
+category=subscription
+note=Receipt notes: "thanks!", "see you next week"

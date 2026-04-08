@@ -1,0 +1,4 @@
+user_id=user_A
+amount=304.03
+category=fuel
+note=Gift, "for J's birthday"

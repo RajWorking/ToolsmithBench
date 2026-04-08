@@ -1,0 +1,4 @@
+user_id=user_C
+amount=62.23
+category=dining
+note=Weekly run, paid in cash

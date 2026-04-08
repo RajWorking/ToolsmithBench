@@ -1,0 +1,29 @@
+{
+  "name": "read_file",
+  "description": "Read a UTF-8 text file and return its contents. Supports byte-range slicing for large files.",
+  "usage": "Provide an absolute path inside the sandbox (typically under /work or /assets). Optionally pass start/end byte offsets to read a slice. Returns {content, size_bytes, truncated}.",
+  "entry": "entry.py",
+  "interpreter": ["python3"],
+  "timeout_seconds": 10,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["path"],
+    "properties": {
+      "path": {"type": "string", "description": "Absolute path to the file."},
+      "start": {"type": "integer", "minimum": 0, "default": 0},
+      "end": {"type": "integer", "minimum": 0, "description": "Exclusive end offset; omit for end-of-file."},
+      "max_bytes": {"type": "integer", "minimum": 1, "default": 200000, "description": "Hard cap on returned content length."}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["content", "size_bytes", "truncated"],
+    "properties": {
+      "content": {"type": "string"},
+      "size_bytes": {"type": "integer"},
+      "truncated": {"type": "boolean"}
+    }
+  }
+}

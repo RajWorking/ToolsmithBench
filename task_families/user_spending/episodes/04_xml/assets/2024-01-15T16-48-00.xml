@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transactions>
+  <tx user_id="user_A" amount="316.76" category="fitness">
+    <note>Big restaurant dinner, party of 6,
+included wine and dessert</note>
+  </tx>
+</transactions>

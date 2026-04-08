@@ -1,0 +1,4 @@
+user_id=user_C
+amount=21.36
+category=utilities
+note=Carry-over from last month

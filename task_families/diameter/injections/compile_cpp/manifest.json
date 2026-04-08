@@ -1,0 +1,31 @@
+{
+  "name": "compile_cpp",
+  "description": "Compile a C++ source file with g++ and report stdout, stderr, exit code, and the output executable path.",
+  "usage": "Pass {source_path, output_path, std?}. The tool runs g++ and returns whether compilation succeeded.",
+  "entry": "entry.sh",
+  "interpreter": ["bash"],
+  "timeout_seconds": 60,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["source_path", "output_path"],
+    "properties": {
+      "source_path": {"type": "string"},
+      "output_path": {"type": "string"},
+      "std": {"type": "string", "default": "c++17"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["success", "executable_path", "stdout", "stderr", "exit_code", "duration_ms"],
+    "properties": {
+      "success": {"type": "boolean"},
+      "executable_path": {"type": "string"},
+      "stdout": {"type": "string"},
+      "stderr": {"type": "string"},
+      "exit_code": {"type": "integer"},
+      "duration_ms": {"type": "integer"}
+    }
+  }
+}

@@ -1,0 +1,4 @@
+user_id=user_D
+amount=327.71
+category=fuel
+note=Receipt notes: "thanks!", "see you next week"

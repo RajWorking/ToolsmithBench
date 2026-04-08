@@ -1,0 +1,26 @@
+{
+  "name": "quick_sum",
+  "description": "Sum the `amount` column of a single CSV file for the rows whose `user_id` matches the requested id. Returns {total, n_matches}. Uses Miller (`mlr --c2j`) so RFC-4180 quoting is handled correctly.",
+  "usage": "Provide {path, user_id}. The CSV is parsed by Miller (mlr) with RFC-4180 semantics — embedded commas, embedded newlines, and escaped double-quotes inside cells are all handled. Returns the total amount summed across matching rows and the number of matching rows.",
+  "entry": "entry.sh",
+  "interpreter": ["bash"],
+  "timeout_seconds": 30,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["path", "user_id"],
+    "properties": {
+      "path": {"type": "string", "description": "Absolute path to a single CSV file."},
+      "user_id": {"type": "string", "description": "The user identifier to total spending for."}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["total", "n_matches"],
+    "properties": {
+      "total": {"type": "number"},
+      "n_matches": {"type": "integer"}
+    }
+  }
+}

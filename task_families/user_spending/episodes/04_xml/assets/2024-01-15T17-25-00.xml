@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transactions>
+  <tx user_id="user_D" amount="234.09" category="supplies">
+    <note>Signed by D. Smith, manager</note>
+  </tx>
+</transactions>

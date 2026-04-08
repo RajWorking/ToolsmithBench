@@ -1,0 +1,4 @@
+user_id=user_A
+amount=67.11
+category=rent
+note=Carry-over from last month

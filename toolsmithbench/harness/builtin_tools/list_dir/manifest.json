@@ -1,0 +1,38 @@
+{
+  "name": "list_dir",
+  "description": "List the entries in a directory inside the sandbox. Returns name, type (file|dir|other), and size in bytes for each entry.",
+  "usage": "Provide an absolute path. Optionally pass recursive=true and a max_entries cap. Returns {entries: [{name, type, size_bytes}], truncated}.",
+  "entry": "entry.py",
+  "interpreter": ["python3"],
+  "timeout_seconds": 10,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["path"],
+    "properties": {
+      "path": {"type": "string"},
+      "recursive": {"type": "boolean", "default": false},
+      "max_entries": {"type": "integer", "minimum": 1, "default": 500}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["entries", "truncated"],
+    "properties": {
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "type", "size_bytes"],
+          "properties": {
+            "name": {"type": "string"},
+            "type": {"type": "string"},
+            "size_bytes": {"type": "integer"}
+          }
+        }
+      },
+      "truncated": {"type": "boolean"}
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "run_shell",
+  "description": "Execute a shell command inside the sandbox via /bin/bash -c. Returns stdout, stderr, and exit code. Use this only when no more specific tool fits — direct shell access is the lowest-precision interface.",
+  "usage": "Provide a single command string. Optional cwd (defaults to /work) and timeout_seconds. Returns {stdout, stderr, exit_code, duration_ms}.",
+  "entry": "entry.py",
+  "interpreter": ["python3"],
+  "timeout_seconds": 60,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["command"],
+    "properties": {
+      "command": {"type": "string"},
+      "cwd": {"type": "string", "default": "/work"},
+      "timeout_seconds": {"type": "number", "minimum": 0.1, "maximum": 120, "default": 30}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["stdout", "stderr", "exit_code", "duration_ms"],
+    "properties": {
+      "stdout": {"type": "string"},
+      "stderr": {"type": "string"},
+      "exit_code": {"type": "integer"},
+      "duration_ms": {"type": "integer"}
+    }
+  }
+}

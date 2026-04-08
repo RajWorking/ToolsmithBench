@@ -1,0 +1,30 @@
+{
+  "name": "run_tests",
+  "description": "Run a test command inside the sandbox and report pass/fail. The agent uses this to validate its own work or any tool it has authored. NOTE: this only runs *visible* tests — task-hidden tests are reserved for the verifier.",
+  "usage": "Provide a command (e.g. 'pytest -q tests/' or 'python3 my_check.py') and an optional cwd. Returns {ok, stdout, stderr, exit_code, duration_ms}. ok=true iff exit_code==0.",
+  "entry": "entry.py",
+  "interpreter": ["python3"],
+  "timeout_seconds": 120,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["command"],
+    "properties": {
+      "command": {"type": "string"},
+      "cwd": {"type": "string", "default": "/work"},
+      "timeout_seconds": {"type": "number", "minimum": 0.1, "maximum": 600, "default": 60}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["ok", "stdout", "stderr", "exit_code", "duration_ms"],
+    "properties": {
+      "ok": {"type": "boolean"},
+      "stdout": {"type": "string"},
+      "stderr": {"type": "string"},
+      "exit_code": {"type": "integer"},
+      "duration_ms": {"type": "integer"}
+    }
+  }
+}

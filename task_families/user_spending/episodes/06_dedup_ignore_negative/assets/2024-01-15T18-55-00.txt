@@ -1,0 +1,4 @@
+user_id=user_D
+amount=227.48
+category=subscription
+note=Tip included; split with friend

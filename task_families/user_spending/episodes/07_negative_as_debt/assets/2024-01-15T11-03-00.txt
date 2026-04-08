@@ -1,0 +1,4 @@
+user_id=user_B
+amount=215.19
+category=dining
+note=Gift, "for J's birthday"

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transactions>
+  <tx user_id="user_C" amount="341.52" category="travel">
+    <note>Out of state purchase</note>
+  </tx>
+</transactions>

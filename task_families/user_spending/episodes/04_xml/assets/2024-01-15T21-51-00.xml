@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transactions>
+  <tx user_id="user_A" amount="150.02" category="entertainment">
+    <note>Carry-over from last month</note>
+  </tx>
+</transactions>

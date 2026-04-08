@@ -1,0 +1,27 @@
+{
+  "name": "write_file",
+  "description": "Write text content to a file inside the sandbox. Creates parent directories as needed. Refuses to write outside /work or /tools.",
+  "usage": "Provide an absolute path under /work or /tools and the text content to write. Pass append=true to append instead of overwrite. Returns {bytes_written, path}.",
+  "entry": "entry.py",
+  "interpreter": ["python3"],
+  "timeout_seconds": 10,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["path", "content"],
+    "properties": {
+      "path": {"type": "string", "description": "Absolute path to write."},
+      "content": {"type": "string"},
+      "append": {"type": "boolean", "default": false}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["bytes_written", "path"],
+    "properties": {
+      "bytes_written": {"type": "integer"},
+      "path": {"type": "string"}
+    }
+  }
+}

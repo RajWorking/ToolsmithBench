@@ -1,0 +1,4 @@
+user_id=user_D
+amount=291.78
+category=entertainment
+note=Receipt notes: "thanks!", "see you next week"

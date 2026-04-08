@@ -1,0 +1,4 @@
+user_id=user_A
+amount=322.83
+category=rent
+note=Gift, "for J's birthday"

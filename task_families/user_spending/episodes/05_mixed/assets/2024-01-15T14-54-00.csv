@@ -1,0 +1,4 @@
+user_id,amount,category,note
+user_D,343.24,supplies,Carry-over from last month
+user_D,168.36,subscription,"Refund pending, contact support"
+user_D,72.29,travel,"Receipt notes: ""thanks!"", ""see you next week"""

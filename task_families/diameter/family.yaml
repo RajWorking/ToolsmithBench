@@ -1,0 +1,27 @@
+name: diameter
+version: 0.1.0
+description: |
+  A sequence for measuring C++ tool authoring and reuse on tree problems.
+  The agent only gets file I/O plus a small set of C++-backed helper tools.
+summary_for_agent: |
+  Every task in this family works over one or more tree files under `/assets`.
+  Most episodes use `/assets/tree.txt`; later episodes may provide multiple
+  tree files such as `/assets/tree_a.txt`, `/assets/tree_b.txt`, and
+  `/assets/tree_c.txt`.
+  Your final answer must be written to `/work/answer.json`.
+
+  The preloaded tool surface is intentionally small:
+    - `read_file`
+    - `write_file`
+    - `compile_cpp`
+    - `run_executable`
+    - `distance_between_nodes`
+
+  No Python tool and no direct shell tool are available. If you author tools
+  in persist mode, keep them C++-backed and reusable across later episodes.
+  When a parsing or tree-analysis workflow is likely to recur, author the
+  helper early instead of repeating the same compile-and-run sequence by hand.
+builtin_allowlist:
+  - read_file
+  - write_file
+default_max_steps: 20

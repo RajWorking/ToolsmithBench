@@ -1,0 +1,4 @@
+user_id=user_A
+amount=248.05
+category=rent
+note=Out of state purchase

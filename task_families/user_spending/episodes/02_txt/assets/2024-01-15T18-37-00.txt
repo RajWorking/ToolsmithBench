@@ -1,0 +1,4 @@
+user_id=user_B
+amount=246.56
+category=rent
+note=Online order #ZX-9912

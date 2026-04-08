@@ -1,0 +1,4 @@
+user_id,amount,category,note
+user_A,123.72,rent,"Note from cashier: ""remember to ask for the loyalty discount"""
+user_D,206.82,utilities,Tip included; split with friend
+user_A,18.84,rent,Online order #ZX-9912

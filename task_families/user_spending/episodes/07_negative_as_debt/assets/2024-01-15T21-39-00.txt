@@ -1,0 +1,5 @@
+user_id=user_D
+amount=65.04
+category=fuel
+note="Big restaurant dinner, party of 6,
+included wine and dessert"

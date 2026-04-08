@@ -1,0 +1,4 @@
+user_id,amount,category,note
+user_A,92.0,utilities,Online order #ZX-9912
+user_A,230.36,groceries,Holiday sale (40% off)
+user_A,268.29,supplies,"Coupon ""EARLY10"" applied"

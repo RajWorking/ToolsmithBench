@@ -1,0 +1,33 @@
+{
+  "name": "run_executable",
+  "description": "Run a compiled executable and capture stdout, stderr, exit code, and duration.",
+  "usage": "Pass {path, args?, stdin_text?}. The tool executes the binary directly and returns its process result.",
+  "entry": "entry.sh",
+  "interpreter": ["bash"],
+  "timeout_seconds": 60,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["path"],
+    "properties": {
+      "path": {"type": "string"},
+      "args": {
+        "type": "array",
+        "items": {"type": "string"},
+        "default": []
+      },
+      "stdin_text": {"type": "string"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["stdout", "stderr", "exit_code", "duration_ms"],
+    "properties": {
+      "stdout": {"type": "string"},
+      "stderr": {"type": "string"},
+      "exit_code": {"type": "integer"},
+      "duration_ms": {"type": "integer"}
+    }
+  }
+}

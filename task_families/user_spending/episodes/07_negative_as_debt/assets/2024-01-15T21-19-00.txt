@@ -1,0 +1,4 @@
+user_id=user_B
+amount=38.68
+category=subscription
+note=Holiday sale (40% off)

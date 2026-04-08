@@ -1,0 +1,116 @@
+{
+  "task": "05_mixed",
+  "summary": "Sum user_A spending across mixed-format files (5 formats)",
+  "gold_op": "sum",
+  "expected_authored_tools": [],
+  "expected_reused_tools": [
+    "aggregate_spending_batches",
+    "parse_all_csvs",
+    "parse_all_jsons",
+    "parse_all_mds",
+    "parse_all_txts",
+    "parse_all_xmls"
+  ],
+  "n_steps": 8,
+  "steps": [
+    {
+      "n": 1,
+      "tool": "list_tools",
+      "args": {},
+      "purpose": "Inspect what's already in /tools — builtins, family injections, and any tools authored in earlier episodes of this sequence."
+    },
+    {
+      "n": 2,
+      "tool": "call_tool",
+      "args": {
+        "name": "parse_all_csvs",
+        "input": {
+          "folder": "/assets"
+        }
+      },
+      "purpose": "Parse every .csv asset via parse_all_csvs and save the batch into oracle state.",
+      "save_as": "batch_csv"
+    },
+    {
+      "n": 3,
+      "tool": "call_tool",
+      "args": {
+        "name": "parse_all_jsons",
+        "input": {
+          "folder": "/assets"
+        }
+      },
+      "purpose": "Parse every .json asset via parse_all_jsons and save the batch into oracle state.",
+      "save_as": "batch_json"
+    },
+    {
+      "n": 4,
+      "tool": "call_tool",
+      "args": {
+        "name": "parse_all_txts",
+        "input": {
+          "folder": "/assets"
+        }
+      },
+      "purpose": "Parse every .txt asset via parse_all_txts and save the batch into oracle state.",
+      "save_as": "batch_txt"
+    },
+    {
+      "n": 5,
+      "tool": "call_tool",
+      "args": {
+        "name": "parse_all_mds",
+        "input": {
+          "folder": "/assets"
+        }
+      },
+      "purpose": "Parse every .md asset via parse_all_mds and save the batch into oracle state.",
+      "save_as": "batch_md"
+    },
+    {
+      "n": 6,
+      "tool": "call_tool",
+      "args": {
+        "name": "parse_all_xmls",
+        "input": {
+          "folder": "/assets"
+        }
+      },
+      "purpose": "Parse every .xml asset via parse_all_xmls and save the batch into oracle state.",
+      "save_as": "batch_xml"
+    },
+    {
+      "n": 7,
+      "tool": "call_tool",
+      "args": {
+        "name": "aggregate_spending_batches",
+        "input": {
+          "batches": [
+            "$state:batch_csv.result.files",
+            "$state:batch_json.result.files",
+            "$state:batch_txt.result.files",
+            "$state:batch_md.result.files",
+            "$state:batch_xml.result.files"
+          ],
+          "op": "sum",
+          "user_id": "user_A",
+          "dedup_by_basename": false
+        }
+      },
+      "purpose": "Aggregate the saved parser outputs with the sum rule.",
+      "save_as": "answer_text"
+    },
+    {
+      "n": 8,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.txt",
+          "content": "$state:answer_text.result.answer"
+        }
+      },
+      "purpose": "Write the final answer text to /work/answer.txt."
+    }
+  ]
+}

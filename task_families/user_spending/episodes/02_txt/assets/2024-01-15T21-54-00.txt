@@ -1,0 +1,4 @@
+user_id=user_D
+amount=111.95
+category=subscription
+note=Out of state purchase

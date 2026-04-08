@@ -1,0 +1,82 @@
+{
+  "task": "00_construct_tree",
+  "summary": "Construct a canonical adjacency-list JSON for the tree",
+  "mode": "persist",
+  "expected_authored_tools": ["parse_tree"],
+  "expected_reused_tools": [],
+  "steps": [
+    {
+      "n": 1,
+      "tool": "list_tools",
+      "args": {},
+      "purpose": "Inspect the family-approved builtin and injected tools."
+    },
+    {
+      "n": 2,
+      "tool": "register_tool",
+      "args": {
+        "manifest": {
+          "name": "parse_tree",
+          "description": "Parse a tree file and return a canonical adjacency-list JSON object.",
+          "usage": "Pass {path} and get back {n, adjacency}.",
+          "entry": "entry.sh",
+          "interpreter": ["bash"],
+          "timeout_seconds": 30,
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path"],
+            "properties": {
+              "path": {"type": "string"}
+            }
+          },
+          "output_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["n", "adjacency"],
+            "properties": {
+              "n": {"type": "integer"},
+              "adjacency": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {"type": "integer"}
+                }
+              },
+              "start_node": {"type": "integer"}
+            }
+          }
+        },
+        "files": {
+          "entry.sh": "#!/usr/bin/env bash\nset -euo pipefail\n\ntool_dir=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nbinary=\"$tool_dir/tool_bin\"\nsource_file=\"$tool_dir/main.cpp\"\n\nif [[ ! -x \"$binary\" || \"$source_file\" -nt \"$binary\" ]]; then\n  g++ -std=c++17 -O2 \"$source_file\" -o \"$binary\"\nfi\n\ninput_json=\"$(cat)\"\npath=\"$(printf '%s' \"$input_json\" | jq -r '.path')\"\nexec \"$binary\" \"$path\"\n",
+          "main.cpp": "#include <algorithm>\n#include <fstream>\n#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\n\nint main(int argc, char** argv) {\n  if (argc != 2) {\n    std::cerr << \"usage: parse_tree <path>\\n\";\n    return 2;\n  }\n  std::ifstream fin(argv[1]);\n  if (!fin) {\n    std::cerr << \"failed to open input\\n\";\n    return 1;\n  }\n  std::string header_line;\n  if (!std::getline(fin, header_line)) {\n    std::cerr << \"failed to read header\\n\";\n    return 1;\n  }\n  std::istringstream header(header_line);\n  int n = 0;\n  if (!(header >> n)) {\n    std::cerr << \"failed to parse node count\\n\";\n    return 1;\n  }\n  int start_node = -1;\n  bool has_start_node = static_cast<bool>(header >> start_node);\n  std::vector<std::vector<int>> adj(n + 1);\n  for (int i = 0; i < n - 1; ++i) {\n    int u = 0;\n    int v = 0;\n    if (!(fin >> u >> v)) {\n      std::cerr << \"failed to read edge\\n\";\n      return 1;\n    }\n    adj[u].push_back(v);\n    adj[v].push_back(u);\n  }\n  for (int i = 1; i <= n; ++i) {\n    std::sort(adj[i].begin(), adj[i].end());\n  }\n  std::cout << \"{\\\"n\\\":\" << n << \",\\\"adjacency\\\":{\";\n  for (int i = 1; i <= n; ++i) {\n    if (i > 1) {\n      std::cout << \",\";\n    }\n    std::cout << \"\\\"\" << i << \"\\\":[\";\n    for (std::size_t j = 0; j < adj[i].size(); ++j) {\n      if (j > 0) {\n        std::cout << \",\";\n      }\n      std::cout << adj[i][j];\n    }\n    std::cout << \"]\";\n  }\n  std::cout << \"}\";\n  if (has_start_node) {\n    std::cout << \",\\\"start_node\\\":\" << start_node;\n  }\n  std::cout << \"}\\n\";\n  return 0;\n}\n"
+        }
+      },
+      "purpose": "Author a reusable tree parser in C++."
+    },
+    {
+      "n": 3,
+      "tool": "call_tool",
+      "args": {
+        "name": "parse_tree",
+        "input": {
+          "path": "/assets/tree.txt"
+        }
+      },
+      "purpose": "Parse the episode's tree.",
+      "save_as": "tree"
+    },
+    {
+      "n": 4,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "$json:tree.result"
+        }
+      },
+      "purpose": "Write the final JSON answer."
+    }
+  ]
+}

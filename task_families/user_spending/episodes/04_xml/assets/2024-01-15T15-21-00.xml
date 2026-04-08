@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transactions>
+  <tx user_id="user_B" amount="15.7" category="travel">
+    <note>Online order #ZX-9912</note>
+  </tx>
+</transactions>

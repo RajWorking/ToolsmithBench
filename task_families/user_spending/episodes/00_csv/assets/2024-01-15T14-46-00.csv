@@ -1,0 +1,5 @@
+user_id,amount,category,note
+user_D,321.99,utilities,"Reimbursement memo: ""see attached"""
+user_B,172.32,utilities,Holiday sale (40% off)
+user_C,49.96,entertainment,"Refund pending, contact support"
+user_A,34.46,utilities,"Standard delivery, 2 boxes"

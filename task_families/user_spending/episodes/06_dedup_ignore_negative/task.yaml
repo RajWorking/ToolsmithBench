@@ -1,0 +1,12 @@
+# Per-task configuration. Read by harness.family.loader at task discovery.
+# All fields are optional; missing fields fall back to family defaults.
+summary: Mixed format with duplicate basenames; dedup and ignore negatives
+max_steps: 20
+max_tokens_per_call: 4096
+# total_token_budget and total_cost_budget_usd inherit from CLI/family.
+gold_op: sum_positive
+tags:
+  - mixed
+  - dedup
+  - filter_negative
+allowed_tools: []

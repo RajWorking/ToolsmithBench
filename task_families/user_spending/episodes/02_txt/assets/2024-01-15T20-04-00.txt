@@ -1,0 +1,5 @@
+user_id=user_C
+amount=180.99
+category=entertainment
+note="Big restaurant dinner, party of 6,
+included wine and dessert"

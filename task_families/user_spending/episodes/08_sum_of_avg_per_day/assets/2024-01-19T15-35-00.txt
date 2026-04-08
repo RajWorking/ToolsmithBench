@@ -1,0 +1,4 @@
+user_id=user_B
+amount=32.91
+category=rent
+note=Weekly run, paid in cash

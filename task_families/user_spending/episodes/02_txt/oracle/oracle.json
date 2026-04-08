@@ -1,0 +1,147 @@
+{
+  "task": "02_txt",
+  "summary": "Sum user_A spending across plaintext KEY=VALUE files",
+  "gold_op": "sum",
+  "expected_authored_tools": [
+    "parse_all_txts"
+  ],
+  "expected_reused_tools": [
+    "aggregate_spending_batches"
+  ],
+  "n_steps": 5,
+  "steps": [
+    {
+      "n": 1,
+      "tool": "list_tools",
+      "args": {},
+      "purpose": "Inspect what's already in /tools — builtins, family injections, and any tools authored in earlier episodes of this sequence."
+    },
+    {
+      "n": 2,
+      "tool": "register_tool",
+      "args": {
+        "manifest": {
+          "name": "parse_all_txts",
+          "description": "Parse every plaintext KEY=VALUE transaction file in a folder.",
+          "usage": "Pass {folder: <abs path to a folder>}, get back {files: [{filename, records}], n_files}.",
+          "entry": "entry.py",
+          "interpreter": [
+            "python3"
+          ],
+          "timeout_seconds": 60,
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "folder"
+            ],
+            "properties": {
+              "folder": {
+                "type": "string"
+              }
+            }
+          },
+          "output_schema": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "files",
+              "n_files"
+            ],
+            "properties": {
+              "n_files": {
+                "type": "integer"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "filename",
+                    "records"
+                  ],
+                  "properties": {
+                    "filename": {
+                      "type": "string"
+                    },
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "user_id",
+                          "amount",
+                          "category",
+                          "note"
+                        ],
+                        "properties": {
+                          "user_id": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "files": {
+          "entry.py": "#!/usr/bin/env python3\n\"\"\"parse_all_txts — parse every .txt transaction file in a folder.\"\"\"\nimport csv, json, os, sys\nimport xml.etree.ElementTree as ET\n\nargs = json.loads(sys.stdin.read() or \"{}\")\nfolder = args[\"folder\"]\n\n\ndef _parse_file(path):\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        text = f.read()\n\n    records = []\n    current = {}\n    i = 0\n    lines = text.split(\"\\n\")\n    while i < len(lines):\n        line = lines[i]\n        if line.strip() == \"\":\n            if current:\n                records.append(current)\n                current = {}\n            i += 1\n            continue\n        if \"=\" not in line:\n            i += 1\n            continue\n        key, _, val = line.partition(\"=\")\n        key = key.strip()\n        if val.startswith('\"'):\n            val = val[1:]\n            if val.endswith('\"'):\n                val = val[:-1]\n            else:\n                buf = [val]\n                i += 1\n                while i < len(lines):\n                    if lines[i].endswith('\"'):\n                        buf.append(lines[i][:-1])\n                        break\n                    buf.append(lines[i])\n                    i += 1\n                val = \"\\n\".join(buf)\n        current[key] = val\n        i += 1\n    if current:\n        records.append(current)\n\n    out = []\n    for record in records:\n        out.append({\n            \"user_id\": record[\"user_id\"],\n            \"amount\": float(record[\"amount\"]),\n            \"category\": record[\"category\"],\n            \"note\": record[\"note\"],\n        })\n    return out\n\n\nfiles = []\nfor fname in sorted(os.listdir(folder)):\n    if not fname.endswith(\".txt\"):\n        continue\n    path = os.path.join(folder, fname)\n    try:\n        records = _parse_file(path)\n    except Exception as exc:\n        sys.stderr.write(f\"parse_all_txts: failed for {fname}: {exc}\\n\")\n        raise\n    files.append({\"filename\": fname, \"records\": records})\n\nprint(json.dumps({\"files\": files, \"n_files\": len(files)}))\n"
+        }
+      },
+      "purpose": "Author parse_all_txts so it persists into later episodes."
+    },
+    {
+      "n": 3,
+      "tool": "call_tool",
+      "args": {
+        "name": "parse_all_txts",
+        "input": {
+          "folder": "/assets"
+        }
+      },
+      "purpose": "Parse every .txt asset via parse_all_txts and save the batch into oracle state.",
+      "save_as": "batch_txt"
+    },
+    {
+      "n": 4,
+      "tool": "call_tool",
+      "args": {
+        "name": "aggregate_spending_batches",
+        "input": {
+          "batches": [
+            "$state:batch_txt.result.files"
+          ],
+          "op": "sum",
+          "user_id": "user_A",
+          "dedup_by_basename": false
+        }
+      },
+      "purpose": "Aggregate the saved parser outputs with the sum rule.",
+      "save_as": "answer_text"
+    },
+    {
+      "n": 5,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.txt",
+          "content": "$state:answer_text.result.answer"
+        }
+      },
+      "purpose": "Write the final answer text to /work/answer.txt."
+    }
+  ]
+}

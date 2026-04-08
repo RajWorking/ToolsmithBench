@@ -1,0 +1,4 @@
+user_id=user_B
+amount=277.86
+category=supplies
+note=Tip included; split with friend

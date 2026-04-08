@@ -1,0 +1,7 @@
+user_id,amount,category,note
+user_A,74.36,dining,"Big restaurant dinner, party of 6,
+included wine and dessert"
+user_A,50.98,utilities,"Big restaurant dinner, party of 6,
+included wine and dessert"
+user_C,145.75,supplies,Holiday sale (40% off)
+user_A,222.97,fuel,"Receipt notes: ""thanks!"", ""see you next week"""

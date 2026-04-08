@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transactions>
+  <tx user_id="user_C" amount="325.37" category="dining">
+    <note>Receipt notes: "thanks!", "see you next week"</note>
+  </tx>
+</transactions>

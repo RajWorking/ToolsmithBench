@@ -1,0 +1,4 @@
+user_id=user_C
+amount=40.18
+category=subscription
+note=Weekly run, paid in cash

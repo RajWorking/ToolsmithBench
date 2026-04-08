@@ -1,0 +1,4 @@
+user_id=user_B
+amount=248.23
+category=entertainment
+note=Reimbursement memo: "see attached"

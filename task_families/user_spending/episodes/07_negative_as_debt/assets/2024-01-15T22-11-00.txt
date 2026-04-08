@@ -1,0 +1,4 @@
+user_id=user_D
+amount=269.74
+category=dining
+note=Online order #ZX-9912

@@ -1,0 +1,4 @@
+user_id=user_A
+amount=96.55
+category=utilities
+note=Online order #ZX-9912

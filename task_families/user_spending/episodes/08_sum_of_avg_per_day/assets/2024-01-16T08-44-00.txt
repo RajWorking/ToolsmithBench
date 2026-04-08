@@ -1,0 +1,4 @@
+user_id=user_B
+amount=10.35
+category=travel
+note=Refund pending, contact support

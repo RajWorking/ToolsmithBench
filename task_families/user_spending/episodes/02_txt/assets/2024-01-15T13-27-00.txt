@@ -1,0 +1,4 @@
+user_id=user_C
+amount=225.46
+category=utilities
+note=Signed by D. Smith, manager

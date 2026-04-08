@@ -1,0 +1,5 @@
+user_id=user_A
+amount=328.76
+category=supplies
+note="Big restaurant dinner, party of 6,
+included wine and dessert"

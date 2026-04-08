@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transactions>
+  <tx user_id="user_A" amount="11.86" category="supplies">
+    <note>Coupon "EARLY10" applied</note>
+  </tx>
+</transactions>

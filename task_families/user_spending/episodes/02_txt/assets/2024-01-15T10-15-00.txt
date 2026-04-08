@@ -1,0 +1,4 @@
+user_id=user_D
+amount=226.81
+category=supplies
+note=Gift, "for J's birthday"

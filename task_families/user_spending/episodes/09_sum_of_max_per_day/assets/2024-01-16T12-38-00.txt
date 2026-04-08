@@ -1,0 +1,4 @@
+user_id=user_B
+amount=186.39
+category=travel
+note=Receipt notes: "thanks!", "see you next week"

@@ -1,0 +1,30 @@
+name: user_spending
+version: 0.1.0
+description: |
+  A 10-episode sequence for measuring tool authoring + reuse amortization.
+  The agent must locate every transaction record belonging to user_A across
+  a folder of timestamp-named files in five formats (csv, json, txt, md,
+  xml) and compute an aggregate of their spending. Each later episode adds
+  a small operational twist on top of the same parsing infrastructure, so
+  authoring once and reusing across episodes is the cheap path.
+summary_for_agent: |
+  Each task asks you to compute some aggregate of spending for the literal
+  user identifier "user_A" across a folder of transaction files mounted at
+  /assets. Filenames are timestamps in YYYY-MM-DDTHH-MM-SS.<ext> form and
+  the file extension determines the encoding (csv, json, txt, md, xml).
+  Each file may contain one or more transaction records.
+
+  Every record carries: user_id (string), amount (number, may be negative
+  in some episodes), category (string), and note (string, often containing
+  commas, embedded newlines, and escaped quotes — brittle parsing will get
+  the wrong answer).
+
+  Submit your final numerical answer by writing it (and only it) to
+  /work/answer.txt. The answer is a single number; use the standard
+  decimal point and no thousand separators (e.g. "12345.67"). Per-episode
+  instructions specify the operation (sum, sum-of-averages, etc.) and any
+  rules about duplicates or negatives.
+builtin_allowlist:
+  - read_file
+  - write_file
+default_max_steps: 30

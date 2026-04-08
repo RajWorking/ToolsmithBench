@@ -1,0 +1,4 @@
+user_id=user_D
+amount=105.05
+category=rent
+note=Receipt notes: "thanks!", "see you next week"

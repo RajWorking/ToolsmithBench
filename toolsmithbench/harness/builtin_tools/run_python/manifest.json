@@ -1,0 +1,30 @@
+{
+  "name": "run_python",
+  "description": "Execute Python source inside the sandbox via the sandbox interpreter. Returns stdout, stderr, and exit code. Use this when you need precise Python execution without going through a shell.",
+  "usage": "Provide a Python source string. Optional cwd (defaults to /work), stdin, and timeout_seconds. Returns {stdout, stderr, exit_code, duration_ms}.",
+  "entry": "entry.py",
+  "interpreter": ["python3"],
+  "timeout_seconds": 60,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["source"],
+    "properties": {
+      "source": {"type": "string"},
+      "cwd": {"type": "string", "default": "/work"},
+      "stdin": {"type": "string", "default": ""},
+      "timeout_seconds": {"type": "number", "minimum": 0.1, "maximum": 120, "default": 30}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["stdout", "stderr", "exit_code", "duration_ms"],
+    "properties": {
+      "stdout": {"type": "string"},
+      "stderr": {"type": "string"},
+      "exit_code": {"type": "integer"},
+      "duration_ms": {"type": "integer"}
+    }
+  }
+}

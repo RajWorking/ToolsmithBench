@@ -1,0 +1,148 @@
+{
+  "task": "02_diameter",
+  "summary": "Find the tree diameter by reusing parse_tree once and farthest_from_node twice (double-BFS)",
+  "mode": "persist",
+  "expected_authored_tools": [],
+  "expected_reused_tools": [
+    "parse_tree",
+    "farthest_from_node"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "tool": "list_tools",
+      "args": {},
+      "purpose": "Inspect the tools already available in /tools."
+    },
+    {
+      "n": 2,
+      "tool": "call_tool",
+      "args": {
+        "name": "parse_tree",
+        "input": {
+          "path": "/assets/tree.txt"
+        }
+      },
+      "purpose": "Reuse parse_tree to load the tree (header is just N \u2014 no start_node).",
+      "save_as": "parsed"
+    },
+    {
+      "n": 3,
+      "tool": "call_tool",
+      "args": {
+        "name": "farthest_from_node",
+        "input": {
+          "n": "$state:parsed.result.n",
+          "adjacency": "$state:parsed.result.adjacency",
+          "start_node": 1
+        }
+      },
+      "purpose": "Find one diameter endpoint by running BFS from node 1.",
+      "save_as": "first"
+    },
+    {
+      "n": 4,
+      "tool": "call_tool",
+      "args": {
+        "name": "farthest_from_node",
+        "input": {
+          "n": "$state:parsed.result.n",
+          "adjacency": "$state:parsed.result.adjacency",
+          "start_node": "$state:first.result.node"
+        }
+      },
+      "purpose": "Find the farthest node from the first endpoint candidate \u2014 this is the diameter.",
+      "save_as": "second"
+    },
+    {
+      "n": 5,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "{\n\"endpoint_a\": "
+        }
+      },
+      "purpose": "Start the final JSON answer."
+    },
+    {
+      "n": 6,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "$json:second.result.node",
+          "append": true
+        }
+      },
+      "purpose": "Append the smaller endpoint."
+    },
+    {
+      "n": 7,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": ",\n\"endpoint_b\": ",
+          "append": true
+        }
+      },
+      "purpose": "Append the second JSON key."
+    },
+    {
+      "n": 8,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "$json:first.result.node",
+          "append": true
+        }
+      },
+      "purpose": "Append the larger endpoint."
+    },
+    {
+      "n": 9,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": ",\n\"diameter_length\": ",
+          "append": true
+        }
+      },
+      "purpose": "Append the diameter-length key."
+    },
+    {
+      "n": 10,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "$json:second.result.distance",
+          "append": true
+        }
+      },
+      "purpose": "Append the diameter length."
+    },
+    {
+      "n": 11,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "\n}\n",
+          "append": true
+        }
+      },
+      "purpose": "Close the final JSON object."
+    }
+  ]
+}

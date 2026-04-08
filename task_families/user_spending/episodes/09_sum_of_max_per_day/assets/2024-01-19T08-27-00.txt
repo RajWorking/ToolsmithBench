@@ -1,0 +1,4 @@
+user_id=user_B
+amount=134.51
+category=travel
+note=Gift, "for J's birthday"

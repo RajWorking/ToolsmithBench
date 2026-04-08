@@ -1,0 +1,4 @@
+user_id=user_C
+amount=164.35
+category=fitness
+note=Coupon "EARLY10" applied

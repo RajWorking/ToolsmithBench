@@ -1,0 +1,4 @@
+user_id=user_B
+amount=181.55
+category=travel
+note=Online order #ZX-9912

@@ -1,0 +1,4 @@
+user_id=user_D
+amount=330.59
+category=groceries
+note=Out of state purchase

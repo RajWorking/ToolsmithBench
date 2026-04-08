@@ -1,0 +1,4 @@
+user_id=user_B
+amount=152.85
+category=travel
+note=Signed by D. Smith, manager

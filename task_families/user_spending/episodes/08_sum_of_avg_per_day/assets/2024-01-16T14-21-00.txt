@@ -1,0 +1,4 @@
+user_id=user_A
+amount=310.01
+category=rent
+note=Holiday sale (40% off)

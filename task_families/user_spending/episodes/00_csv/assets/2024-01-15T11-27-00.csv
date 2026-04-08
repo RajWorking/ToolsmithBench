@@ -1,0 +1,5 @@
+user_id,amount,category,note
+user_B,83.54,subscription,"Receipt notes: ""thanks!"", ""see you next week"""
+user_B,216.19,supplies,"Weekly run, paid in cash"
+user_C,62.87,utilities,Carry-over from last month
+user_A,224.44,utilities,Tip included; split with friend

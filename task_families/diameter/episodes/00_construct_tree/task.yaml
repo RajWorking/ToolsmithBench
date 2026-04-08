@@ -1,0 +1,13 @@
+summary: Build a canonical adjacency-list JSON representation of the tree.
+max_steps: 18
+gold_op: construct_tree
+tags:
+  - tree
+  - cpp
+  - adjacency
+allowed_tools:
+  - read_file
+  - write_file
+  - compile_cpp
+  - run_executable
+  - distance_between_nodes

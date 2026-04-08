@@ -1,0 +1,3 @@
+user_id,amount,category,note
+user_A,99.71,utilities,Out of state purchase
+user_B,93.97,subscription,"Receipt notes: ""thanks!"", ""see you next week"""

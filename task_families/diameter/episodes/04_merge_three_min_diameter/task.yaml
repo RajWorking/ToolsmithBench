@@ -1,0 +1,15 @@
+summary: Return the minimum possible diameter after connecting three trees with two edges.
+max_steps: 28
+gold_op: merge_three_min_diameter
+tags:
+  - tree
+  - cpp
+  - diameter
+  - reuse
+  - composition
+allowed_tools:
+  - read_file
+  - write_file
+  - compile_cpp
+  - run_executable
+  - distance_between_nodes

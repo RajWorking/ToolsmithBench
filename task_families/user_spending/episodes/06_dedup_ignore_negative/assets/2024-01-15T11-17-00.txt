@@ -1,0 +1,4 @@
+user_id=user_D
+amount=76.92
+category=travel
+note=Standard delivery, 2 boxes

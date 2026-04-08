@@ -1,0 +1,26 @@
+{
+  "name": "distance_between_nodes",
+  "description": "Return the shortest-path distance between two nodes in a tree file.",
+  "usage": "Pass {path, node_a, node_b}. The tool loads the tree and returns {distance}.",
+  "entry": "entry.sh",
+  "interpreter": ["bash"],
+  "timeout_seconds": 60,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["path", "node_a", "node_b"],
+    "properties": {
+      "path": {"type": "string"},
+      "node_a": {"type": "integer"},
+      "node_b": {"type": "integer"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["distance"],
+    "properties": {
+      "distance": {"type": "integer"}
+    }
+  }
+}

@@ -1,0 +1,4 @@
+user_id=user_A
+amount=34.97
+category=supplies
+note=Standard delivery, 2 boxes

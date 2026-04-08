@@ -1,0 +1,8 @@
+[
+  {
+    "user_id": "user_A",
+    "amount": 234.53,
+    "category": "rent",
+    "note": "Big restaurant dinner, party of 6,\nincluded wine and dessert"
+  }
+]

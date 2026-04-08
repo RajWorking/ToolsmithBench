@@ -1,0 +1,4 @@
+user_id=user_B
+amount=261.37
+category=dining
+note=Holiday sale (40% off)

@@ -1,0 +1,4 @@
+user_id,amount,category,note
+user_A,116.37,rent,"Weekly run, paid in cash"
+user_A,13.01,fitness,Out of state purchase
+user_A,284.01,supplies,"Gift, ""for J's birthday"""

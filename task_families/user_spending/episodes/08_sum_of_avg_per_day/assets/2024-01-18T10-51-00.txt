@@ -1,0 +1,4 @@
+user_id=user_D
+amount=152.67
+category=entertainment
+note=Tip included; split with friend

@@ -1,0 +1,4 @@
+user_id,amount,category,note
+user_A,42.68,utilities,Out of state purchase
+user_A,158.15,utilities,"Refund pending, contact support"
+user_C,310.41,fuel,"Receipt notes: ""thanks!"", ""see you next week"""

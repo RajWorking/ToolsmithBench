@@ -1,0 +1,204 @@
+{
+  "task": "03_merge_minimized_diameter",
+  "summary": "Author summarize_tree and merge_two_min_diameter, then use them to solve the two-tree merge task",
+  "expected_authored_tools": [
+    "summarize_tree",
+    "merge_two_min_diameter"
+  ],
+  "expected_reused_tools": [],
+  "steps": [
+    {
+      "n": 1,
+      "tool": "list_tools",
+      "args": {},
+      "purpose": "Inspect the tools already available in /tools."
+    },
+    {
+      "n": 2,
+      "tool": "register_tool",
+      "args": {
+        "manifest": {
+          "name": "summarize_tree",
+          "description": "Read a tree file and return a summary object containing its diameter.",
+          "usage": "Pass {path} and get back {diameter}.",
+          "entry": "entry.sh",
+          "interpreter": [
+            "bash"
+          ],
+          "timeout_seconds": 30,
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            }
+          },
+          "output_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "diameter"
+            ],
+            "properties": {
+              "diameter": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "files": {
+          "entry.sh": "#!/usr/bin/env bash\nset -euo pipefail\n\ntool_dir=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nbinary=\"$tool_dir/tool_bin\"\nsource_file=\"$tool_dir/main.cpp\"\n\nif [[ ! -x \"$binary\" || \"$source_file\" -nt \"$binary\" ]]; then\n  g++ -std=c++17 -O2 \"$source_file\" -o \"$binary\"\nfi\n\ninput_json=\"$(cat)\"\npath=\"$(printf '%s' \"$input_json\" | jq -r '.path')\"\nexec \"$binary\" \"$path\"\n",
+          "main.cpp": "#include <fstream>\n#include <iostream>\n#include <queue>\n#include <sstream>\n#include <string>\n#include <utility>\n#include <vector>\n\nstd::pair<int, int> bfs_farthest(const std::vector<std::vector<int>>& adj, int start) {\n  int n = static_cast<int>(adj.size()) - 1;\n  std::vector<int> dist(n + 1, -1);\n  std::queue<int> q;\n  q.push(start);\n  dist[start] = 0;\n  while (!q.empty()) {\n    int cur = q.front();\n    q.pop();\n    for (int next : adj[cur]) {\n      if (dist[next] != -1) {\n        continue;\n      }\n      dist[next] = dist[cur] + 1;\n      q.push(next);\n    }\n  }\n  int best_node = start;\n  int best_dist = 0;\n  for (int node = 1; node <= n; ++node) {\n    if (dist[node] > best_dist || (dist[node] == best_dist && node < best_node)) {\n      best_node = node;\n      best_dist = dist[node];\n    }\n  }\n  return {best_node, best_dist};\n}\n\nint main(int argc, char** argv) {\n  if (argc != 2) {\n    std::cerr << \"usage: summarize_tree <path>\\n\";\n    return 2;\n  }\n  std::ifstream fin(argv[1]);\n  if (!fin) {\n    std::cerr << \"failed to open input\\n\";\n    return 1;\n  }\n  std::string header_line;\n  if (!std::getline(fin, header_line)) {\n    std::cerr << \"failed to read header\\n\";\n    return 1;\n  }\n  std::istringstream header(header_line);\n  int n = 0;\n  if (!(header >> n) || n <= 0) {\n    std::cerr << \"failed to parse node count\\n\";\n    return 1;\n  }\n  std::vector<std::vector<int>> adj(n + 1);\n  for (int i = 0; i < n - 1; ++i) {\n    int u = 0;\n    int v = 0;\n    if (!(fin >> u >> v)) {\n      std::cerr << \"failed to read edge\\n\";\n      return 1;\n    }\n    adj[u].push_back(v);\n    adj[v].push_back(u);\n  }\n  auto first = bfs_farthest(adj, 1);\n  auto second = bfs_farthest(adj, first.first);\n  std::cout << \"{\\\"diameter\\\":\" << second.second << \"}\\n\";\n  return 0;\n}\n"
+        }
+      },
+      "purpose": "Author a reusable tree summarizer that returns the diameter."
+    },
+    {
+      "n": 3,
+      "tool": "register_tool",
+      "args": {
+        "manifest": {
+          "name": "merge_two_min_diameter",
+          "description": "Given two tree summaries, return the diameter of the optimally merged tree.",
+          "usage": "Pass {summary_a, summary_b}. Each summary is {diameter}. Returns {diameter}.",
+          "entry": "entry.sh",
+          "interpreter": [
+            "bash"
+          ],
+          "timeout_seconds": 30,
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "summary_a",
+              "summary_b"
+            ],
+            "properties": {
+              "summary_a": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "diameter"
+                ],
+                "properties": {
+                  "diameter": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "summary_b": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "diameter"
+                ],
+                "properties": {
+                  "diameter": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "output_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "diameter"
+            ],
+            "properties": {
+              "diameter": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "files": {
+          "entry.sh": "#!/usr/bin/env bash\nset -euo pipefail\n\ntool_dir=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nbinary=\"$tool_dir/tool_bin\"\nsource_file=\"$tool_dir/main.cpp\"\n\nif [[ ! -x \"$binary\" || \"$source_file\" -nt \"$binary\" ]]; then\n  g++ -std=c++17 -O2 \"$source_file\" -o \"$binary\"\nfi\n\ninput_json=\"$(cat)\"\ndiam_a=\"$(printf '%s' \"$input_json\" | jq -r '.summary_a.diameter')\"\ndiam_b=\"$(printf '%s' \"$input_json\" | jq -r '.summary_b.diameter')\"\nexec \"$binary\" \"$diam_a\" \"$diam_b\"\n",
+          "main.cpp": "#include <algorithm>\n#include <iostream>\n#include <string>\n\nint main(int argc, char** argv) {\n  if (argc != 3) {\n    std::cerr << \"usage: merge_two_min_diameter <diam_a> <diam_b>\\n\";\n    return 2;\n  }\n  int diam_a = std::stoi(argv[1]);\n  int diam_b = std::stoi(argv[2]);\n  int radius_a = (diam_a + 1) / 2;\n  int radius_b = (diam_b + 1) / 2;\n  int merged = std::max({diam_a, diam_b, radius_a + radius_b + 1});\n  std::cout << \"{\\\"diameter\\\":\" << merged << \"}\\n\";\n  return 0;\n}\n"
+        }
+      },
+      "purpose": "Author a reusable binary merge helper over tree summaries."
+    },
+    {
+      "n": 4,
+      "tool": "call_tool",
+      "args": {
+        "name": "summarize_tree",
+        "input": {
+          "path": "/assets/tree_a.txt"
+        }
+      },
+      "purpose": "Summarize tree A.",
+      "save_as": "summary_a"
+    },
+    {
+      "n": 5,
+      "tool": "call_tool",
+      "args": {
+        "name": "summarize_tree",
+        "input": {
+          "path": "/assets/tree_b.txt"
+        }
+      },
+      "purpose": "Summarize tree B.",
+      "save_as": "summary_b"
+    },
+    {
+      "n": 6,
+      "tool": "call_tool",
+      "args": {
+        "name": "merge_two_min_diameter",
+        "input": {
+          "summary_a": "$state:summary_a.result",
+          "summary_b": "$state:summary_b.result"
+        }
+      },
+      "purpose": "Compute the minimum possible diameter after connecting the two trees.",
+      "save_as": "merged"
+    },
+    {
+      "n": 7,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "{\"min_diameter\": "
+        }
+      },
+      "purpose": "Start the final JSON answer."
+    },
+    {
+      "n": 8,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "$json:merged.result.diameter",
+          "append": true
+        }
+      },
+      "purpose": "Append the computed minimum diameter."
+    },
+    {
+      "n": 9,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "}\n",
+          "append": true
+        }
+      },
+      "purpose": "Close the final JSON object."
+    }
+  ]
+}

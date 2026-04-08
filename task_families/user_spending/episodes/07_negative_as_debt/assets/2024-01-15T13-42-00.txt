@@ -1,0 +1,4 @@
+user_id=user_D
+amount=167.31
+category=utilities
+note=Weekly run, paid in cash

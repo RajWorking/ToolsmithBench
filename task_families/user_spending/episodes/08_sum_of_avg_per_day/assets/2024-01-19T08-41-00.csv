@@ -1,0 +1,5 @@
+user_id,amount,category,note
+user_A,54.43,rent,"Big restaurant dinner, party of 6,
+included wine and dessert"
+user_A,177.28,utilities,"Weekly run, paid in cash"
+user_A,182.19,subscription,"Note from cashier: ""remember to ask for the loyalty discount"""

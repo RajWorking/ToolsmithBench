@@ -1,0 +1,6 @@
+user_id,amount,category,note
+user_A,160.82,groceries,Out of state purchase
+user_B,216.22,groceries,Out of state purchase
+user_D,275.73,subscription,"Big restaurant dinner, party of 6,
+included wine and dessert"
+user_A,197.52,utilities,"Standard delivery, 2 boxes"

@@ -1,0 +1,12 @@
+# Per-task configuration. Read by harness.family.loader at task discovery.
+# All fields are optional; missing fields fall back to family defaults.
+summary: Mixed format multi-day; sum of per-day max user_A spending
+max_steps: 20
+max_tokens_per_call: 4096
+# total_token_budget and total_cost_budget_usd inherit from CLI/family.
+gold_op: sum_of_max_per_day
+tags:
+  - mixed
+  - groupby_day
+  - max
+allowed_tools: []

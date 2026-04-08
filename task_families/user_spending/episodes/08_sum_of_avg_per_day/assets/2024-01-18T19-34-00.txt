@@ -1,0 +1,4 @@
+user_id=user_C
+amount=104.06
+category=rent
+note=Standard delivery, 2 boxes

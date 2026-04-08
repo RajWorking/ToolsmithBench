@@ -1,0 +1,185 @@
+{
+  "task": "04_merge_three_min_diameter",
+  "summary": "Reuse summarize_tree and merge_two_min_diameter to compute the best three-tree merge order",
+  "expected_authored_tools": [],
+  "expected_reused_tools": [
+    "summarize_tree",
+    "merge_two_min_diameter"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "tool": "list_tools",
+      "args": {},
+      "purpose": "Inspect the tools already available in /tools."
+    },
+    {
+      "n": 2,
+      "tool": "call_tool",
+      "args": {
+        "name": "summarize_tree",
+        "input": {
+          "path": "/assets/tree_a.txt"
+        }
+      },
+      "purpose": "Summarize tree A.",
+      "save_as": "summary_a"
+    },
+    {
+      "n": 3,
+      "tool": "call_tool",
+      "args": {
+        "name": "summarize_tree",
+        "input": {
+          "path": "/assets/tree_b.txt"
+        }
+      },
+      "purpose": "Summarize tree B.",
+      "save_as": "summary_b"
+    },
+    {
+      "n": 4,
+      "tool": "call_tool",
+      "args": {
+        "name": "summarize_tree",
+        "input": {
+          "path": "/assets/tree_c.txt"
+        }
+      },
+      "purpose": "Summarize tree C.",
+      "save_as": "summary_c"
+    },
+    {
+      "n": 5,
+      "tool": "call_tool",
+      "args": {
+        "name": "merge_two_min_diameter",
+        "input": {
+          "summary_a": "$state:summary_a.result",
+          "summary_b": "$state:summary_b.result"
+        }
+      },
+      "purpose": "Merge trees A and B first.",
+      "save_as": "ab"
+    },
+    {
+      "n": 6,
+      "tool": "call_tool",
+      "args": {
+        "name": "merge_two_min_diameter",
+        "input": {
+          "summary_a": "$state:ab.result",
+          "summary_b": "$state:summary_c.result"
+        }
+      },
+      "purpose": "Then merge the AB result with tree C.",
+      "save_as": "ab_c"
+    },
+    {
+      "n": 7,
+      "tool": "call_tool",
+      "args": {
+        "name": "merge_two_min_diameter",
+        "input": {
+          "summary_a": "$state:summary_a.result",
+          "summary_b": "$state:summary_c.result"
+        }
+      },
+      "purpose": "Merge trees A and C first.",
+      "save_as": "ac"
+    },
+    {
+      "n": 8,
+      "tool": "call_tool",
+      "args": {
+        "name": "merge_two_min_diameter",
+        "input": {
+          "summary_a": "$state:ac.result",
+          "summary_b": "$state:summary_b.result"
+        }
+      },
+      "purpose": "Then merge the AC result with tree B.",
+      "save_as": "ac_b"
+    },
+    {
+      "n": 9,
+      "tool": "call_tool",
+      "args": {
+        "name": "merge_two_min_diameter",
+        "input": {
+          "summary_a": "$state:summary_b.result",
+          "summary_b": "$state:summary_c.result"
+        }
+      },
+      "purpose": "Merge trees B and C first.",
+      "save_as": "bc"
+    },
+    {
+      "n": 10,
+      "tool": "call_tool",
+      "args": {
+        "name": "merge_two_min_diameter",
+        "input": {
+          "summary_a": "$state:bc.result",
+          "summary_b": "$state:summary_a.result"
+        }
+      },
+      "purpose": "Then merge the BC result with tree A.",
+      "save_as": "bc_a"
+    },
+    {
+      "n": 11,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/min3.cpp",
+          "content": "#include <algorithm>\n#include <iostream>\n#include <string>\n\nint main(int argc, char** argv) {\n  if (argc != 4) {\n    std::cerr << \"usage: min3 <x> <y> <z>\\n\";\n    return 2;\n  }\n  int x = std::stoi(argv[1]);\n  int y = std::stoi(argv[2]);\n  int z = std::stoi(argv[3]);\n  std::cout << \"{\\\"min_diameter\\\":\" << std::min({x, y, z}) << \"}\\n\";\n  return 0;\n}\n"
+        }
+      },
+      "purpose": "Write a small C++ helper that takes the minimum over the three merge-order results."
+    },
+    {
+      "n": 12,
+      "tool": "call_tool",
+      "args": {
+        "name": "compile_cpp",
+        "input": {
+          "source_path": "/work/min3.cpp",
+          "output_path": "/work/min3",
+          "std": "c++17"
+        }
+      },
+      "purpose": "Compile the min-of-three helper."
+    },
+    {
+      "n": 13,
+      "tool": "call_tool",
+      "args": {
+        "name": "run_executable",
+        "input": {
+          "path": "/work/min3",
+          "args": [
+            "$json:ab_c.result.diameter",
+            "$json:ac_b.result.diameter",
+            "$json:bc_a.result.diameter"
+          ]
+        }
+      },
+      "purpose": "Compute the best three-tree merge order.",
+      "save_as": "answer"
+    },
+    {
+      "n": 14,
+      "tool": "call_tool",
+      "args": {
+        "name": "write_file",
+        "input": {
+          "path": "/work/answer.json",
+          "content": "$state:answer.result.stdout"
+        }
+      },
+      "purpose": "Write the final JSON answer."
+    }
+  ]
+}
